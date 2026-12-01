@@ -10,7 +10,7 @@ const text = () => pageText('/settings/');
 test('device settings page has the preset, path hash size, and blank region scope', () => {
   const t = text();
   assert.ok(t.includes('USA/Canada (Recommended)'));
-  assert.ok(t.includes('1-byte'));
+  assert.ok(t.includes('2-byte'));
   assert.match(t, /region scope/i);
   assert.match(t, /blank/i);
 });
