@@ -71,10 +71,10 @@ test('start has 4 steps in order', () => {
 test('start does not ask people to find a repeater first', () => {
   assert.doesNotMatch(mainHtml('/start/'), /href="\/repeaters\/"/);
 });
-test('start sets path hash size from settings (1-byte) and blank region scope', () => {
+test('start sets path hash size from settings (2-byte) and blank region scope', () => {
   const t = pageText('/start/');
-  assert.match(t, /1-byte/);
-  assert.doesNotMatch(t, /2-byte/);
+  assert.match(t, /2-byte/);
+  assert.doesNotMatch(t, /1-byte/);
   assert.match(t, /region scope/i);
 });
 test('start links the flasher, the pair step anchor, and help', () => {
