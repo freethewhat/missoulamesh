@@ -97,17 +97,9 @@ test('only the home and repeaters pages load Leaflet', () => {
   }
 });
 
-test('map element carries every repeater location, with no names', () => {
-  const m = mapDiv().match(/data-repeaters="([^"]*)"/);
-  assert.ok(m, 'data-repeaters');
-  const sites = JSON.parse(decode(m[1]));
-  assert.equal(sites.length, 2);
-  assert.ok(sites.every((r) => Object.keys(r).sort().join() === 'lat,lon'));
-});
-
-test('legend shows the repeater marker', () => {
-  assert.match(pageText('/repeaters/'), /Repeater/);
-  assert.match(mainHtml('/repeaters/'), /<li[^>]*><svg[^>]*>.*?class="mm-repeater-swatch".*?<\/svg>\s*Repeater<\/li>/s);
+test('map shows coverage only: no repeater locations or repeater legend entry', () => {
+  assert.doesNotMatch(mapDiv(), /data-repeaters/);
+  assert.doesNotMatch(mainHtml('/repeaters/'), /mm-repeater-swatch/);
 });
 
 test('page is called Repeaters and coverage', () => {

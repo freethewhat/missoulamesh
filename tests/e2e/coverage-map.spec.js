@@ -25,9 +25,7 @@ test('coverage map draws streets and every square, with no errors or unexpected 
   await expect(map).toHaveClass(/leaflet-container/);
   await expect(map.locator('.leaflet-tile-pane img.leaflet-tile-loaded').first()).toBeVisible();
   const cells = JSON.parse(await map.getAttribute('data-cells'));
-  const sites = JSON.parse(await map.getAttribute('data-repeaters'));
-  await expect(map.locator('.leaflet-overlay-pane path.mm-repeater-pin')).toHaveCount(sites.length);
-  await expect(map.locator('.leaflet-overlay-pane path')).toHaveCount(cells.length + sites.length);
+  await expect(map.locator('.leaflet-overlay-pane path')).toHaveCount(cells.length);
   // OpenStreetMap's tile rules require a credit on the map itself.
   await expect(map.locator('.leaflet-control-attribution a[href="https://www.openstreetmap.org/copyright"]')).toHaveText('OpenStreetMap');
   await page.waitForLoadState('networkidle');
@@ -65,7 +63,7 @@ test('map takes keyboard focus and zooms with the + key', async ({ page }) => {
   const zoomIn = map.locator('.leaflet-control-zoom-in');
   await expect(zoomIn).toBeVisible();
   // Measure the square nearest the middle of the map: squares near the edge leave the view when it zooms in.
-  const squares = map.locator('.leaflet-overlay-pane path:not(.mm-repeater-pin)');
+  const squares = map.locator('.leaflet-overlay-pane path');
   const box = await map.boundingBox();
   const mid = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   const boxes = await squares.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width }; }));
