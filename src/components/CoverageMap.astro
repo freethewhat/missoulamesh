@@ -1,11 +1,10 @@
 ---
 // Zoomable coverage map. Squares: src/data/coverage.json. Streets: OpenStreetMap tiles.
 // Leaflet loads from unpkg, pinned with SRI: the site's one third-party exception (see CLAUDE.md, server/csp.js).
-// Repeater pins: src/data/repeater-sites.json (locations only, no names).
 // The map starts hidden; the script shows it once the map can load, so without
 // JavaScript (or if loading fails) there is no empty box. The legend and summary always show.
 // not-content: keeps Starlight's spacing between page elements out of Leaflet's map layers.
-import { coverage, repeaterSites } from '../lib/data.js';
+import { coverage } from '../lib/data.js';
 import { uniqueCells } from '../lib/coverage-map.js';
 
 // compact: a shorter map, for the home page column.
@@ -16,17 +15,15 @@ const label = compact
   : 'Coverage map. You can zoom in to street level. The summary below says the same in words.';
 
 const cells = JSON.stringify(uniqueCells(coverage.cells));
-const sites = JSON.stringify(repeaterSites.map(({ lat, lon }) => ({ lat, lon })));
 const asOf = new Date(`${coverage.asOf}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <figure class:list={['mm-coverage-figure', { 'mm-coverage-figure--compact': compact }]}>
-  <div class="mm-coverage-map not-content" hidden role="region" aria-label={label} data-cells={cells} data-repeaters={sites}></div>
+  <div class="mm-coverage-map not-content" hidden role="region" aria-label={label} data-cells={cells}></div>
   <figcaption>
     <ul class="mm-cov-legend">
       <li><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><rect class="mm-cov-reached" x="1" y="1" width="14" height="14" /></svg> Reached a repeater</li>
-      <li><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle class="mm-repeater-swatch" cx="8" cy="8" r="6" /></svg> Repeater</li>
     </ul>
     {!compact && <p>Last updated {asOf}. Coverage changes with weather, hills, and your antenna, so treat this as a rough guide.{Astro.slots.has('default') && <> <slot /></>}</p>}
   </figcaption>
@@ -74,5 +71,4 @@ const asOf = new Date(`${coverage.asOf}T00:00:00Z`).toLocaleDateString('en-US', 
   .mm-cov-legend li { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
   .mm-cov-legend svg { flex: none; margin: 0; background: var(--mm-map-bg); }
   .mm-cov-reached { fill: var(--mm-cov-reached); fill-opacity: 0.35; stroke: var(--mm-cov-reached); stroke-width: 1.5; }
-  .mm-repeater-swatch { fill: var(--mm-map-repeater); stroke: var(--mm-map-repeater-ring); stroke-width: 2; }
 </style>
